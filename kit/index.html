@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스레드 24시간 무인 자동화 키트 가이드 | @dddalkkak.ai</title>
+  <meta name="description" content="@dddalkkak.ai 19,900원 스레드 24시간 무인 자동화 키트 구매자 전용 실전 가이드." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-subtle: #f1f0eb;
+      --code-bg: #f4f3ee;
+      --text: #161614;
+      --text-secondary: #585852;
+      --text-muted: #84847c;
+      --border: #e4e2da;
+      --border-strong: #cfccc2;
+      --cta-bg: #161614;
+      --cta-text: #ffffff;
+      --cta-hover: #2d2d29;
+      --badge-bg: #efede6;
+      --badge-text: #3a3a35;
+      --ok-bg: #e9f5ec;
+      --ok-text: #1e602c;
+      --warn-bg: #fdf4e7;
+      --warn-text: #8a5200;
+      --accent: #1f6feb;
+      --shadow-sm: 0 1px 2px rgba(22, 22, 20, 0.04);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111110;
+      --surface: #1a1a18;
+      --surface-subtle: #232320;
+      --code-bg: #151513;
+      --text: #f3f2ed;
+      --text-secondary: #a8a89f;
+      --text-muted: #7a7a72;
+      --border: #2a2a27;
+      --border-strong: #3e3e39;
+      --cta-bg: #f3f2ed;
+      --cta-text: #111110;
+      --cta-hover: #deddd6;
+      --badge-bg: #262623;
+      --badge-text: #d6d5ce;
+      --ok-bg: #1b2d20;
+      --ok-text: #85d696;
+      --warn-bg: #2d2314;
+      --warn-text: #f0b865;
+      --accent: #58a6ff;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Topbar + Chapter Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .buyer-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chapter-nav-wrap {
+      border-top: 1px solid var(--border);
+      padding: 8px 0;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chapter-nav::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+    }
+
+    /* Intro */
+    .intro {
+      padding: 26px 0 18px;
+    }
+
+    .intro h1 {
+      font-size: clamp(1.4rem, 4vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .intro p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+
+    /* Sections */
+    .chapter-section {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-text {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    /* Analogy Table */
+    .simple-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .simple-table th,
+    .simple-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .simple-table th {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .simple-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      background-color: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Code / Copy Box */
+    .copy-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--code-bg);
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .copy-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+    }
+
+    .copy-box-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: var(--cta-bg);
+    }
+
+    .copy-btn.is-copied {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: transparent;
+    }
+
+    .copy-box pre {
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    /* Interactive Checklist (localStorage) */
+    .checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-subtle);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--cta-bg);
+      transition: width 0.2s ease;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--cta-bg);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item span {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .check-item.is-done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .reset-link {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: var(--cta-bg);
+    }
+
+    /* Grid layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .hook-card[hidden],
+    .diag-card[hidden] {
+      display: none;
+    }
+
+    /* Callout */
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .buyer-notice {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-subtle);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .principles-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--cta-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .principles-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .principles-box ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .principles-box ol strong {
+      color: var(--text);
+    }
+
+    /* Diagnosis Cards */
+    .diag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diag-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .diag-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .diag-tag {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .diag-cause {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .diag-symptom {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .diag-fix {
+      font-size: 0.86rem;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 42px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-card strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cta-hover);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>@dddalkkak.ai · 키트 가이드</span>
+        </div>
+        <div class="header-right">
+          <span class="buyer-pill">구매자 전용</span>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="다크 모드 전환" title="라이트/다크 모드 전환">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="chapter-nav-wrap">
+      <div class="container">
+        <nav class="chapter-nav" aria-label="챕터 빠른 이동">
+          <a class="nav-tab is-active" href="#sec-quickstart">00 퀵스타트</a>
+          <a class="nav-tab" href="#sec-hooks">01 훅·댓글팩</a>
+          <a class="nav-tab" href="#sec-queue">02 무인 큐</a>
+          <a class="nav-tab" href="#sec-multi">03 멀티 계정</a>
+          <a class="nav-tab" href="#sec-diag">04 30초 자가진단</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>스레드 24시간 무인 자동화 키트 가이드</h1>
+      <p>10분 안에 첫 자동 발행까지 끝내는 실전 매뉴얼입니다. 모든 예시는 <strong>[복사]</strong> 버튼으로 바로 가져다 쓰세요.</p>
+      <div class="buyer-notice" role="note">구매자 안내: 본 페이지는 결제 완료자 전용입니다. 외부 공유를 삼가 주세요.</div>
+    </section>
+
+    <!-- 00 퀵스타트 -->
+    <section class="chapter-section" id="sec-quickstart">
+      <span class="section-eyebrow">CHAPTER 00</span>
+      <h2 class="section-title">10분 컷 퀵스타트</h2>
+      <p class="section-desc">어려운 용어는 1줄 비유로 먼저 익히고, 아래 순서대로 1회 발행까지 바로 검증합니다.</p>
+
+      <div class="card">
+        <h3 class="card-title">먼저 알아둘 용어 (1줄 비유)</h3>
+        <table class="simple-table">
+          <thead>
+            <tr><th>용어</th><th>쉬운 뜻</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="mono">저장소(Repo)</span></td><td>내 글과 자동화 설정이 담긴 온라인 서랍장</td></tr>
+            <tr><td><span class="mono">시크릿(Secret)</span></td><td>서랍장 열쇠. 남에게 절대 보여주면 안 됨</td></tr>
+            <tr><td><span class="mono">토큰(Token)</span></td><td>스레드가 발급해 주는 출입증 (만료일 있음)</td></tr>
+            <tr><td><span class="mono">Actions</span></td><td>정해진 시간에 글을 대신 올려주는 알람 로봇</td></tr>
+            <tr><td><span class="mono">.yml</span></td><td>알람 로봇에게 주는 시간표 종이</td></tr>
+            <tr><td><span class="mono">drafts/ · done/</span></td><td>발행 대기줄 폴더(drafts) / 발행 완료 보관함(done)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">1단계. 시크릿/토큰 점검 (3분)</h3>
+        <p class="card-text">GitHub 저장소 → <strong>Settings → Secrets and variables → Actions</strong>에서 아래 2개가 등록되어 있는지 확인하세요.</p>
+        <div class="copy-box">
+          <div class="copy-box-head">
+            <span class="copy-box-label">필수 시크릿 이름</span>
+            <button type="button" class="copy-btn">복사</button>
+          </div>
+          <pre>THREADS_ACCESS_TOKEN
+THREADS_USER_ID</pre>
+        </div>
+
+        <h3 class="card-title" style="margin-top:16px;">2단계. drafts/ 파일 1개 생성 (3분)</h3>
+        <p class="card-text">저장소 <span class="mono">drafts/</span> 폴더 → <strong>Add file → Create new file</strong>에서 파일명을 <span class="mono">2026-12-20-01.txt</span>로 만들고 아래 테스트 글을 붙여넣어 커밋하세요.</p>
+        <div class="copy-box">
+          <div class="copy-box-head">
+            <span class="copy-box-label">drafts/2026-12-20-01.txt</span>
+            <button type="button" class="copy-btn">복사</button>
+          </div>
+          <pre>자퇴생도 이거 뚫리네 ㄷㄷ...
+스펙 얘기는 접어두고, 오늘 딱 1가지만 바꿔봤습니다.
+저장해두고 오늘 저녁에 그대로 따라 해보세요.</pre>
+        </div>
+
+        <h3 class="card-title" style="margin-top:16px;">3단계. 수동 1회 + 예약 시간 확인 (4분)</h3>
+        <p class="card-text"><strong>Actions</strong> 탭 → 발행 워크플로 선택 → <strong>Run workflow</strong> 클릭. 1~2분 뒤 초록 체크(✓)와 스레드 업로드, <span class="mono">done/</span> 이동을 확인하세요. 예약 시간(<span class="mono">cron</span>)은 UTC 기준이므로 한국시간에서 9시간을 뺍니다.</p>
+        <div class="copy-box">
+          <div class="copy-box-head">
+            <span class="copy-box-label">YAML 예약 예시 (한국시간 오전 8시 = UTC 23시)</span>
+            <button type="button" class="copy-btn">복사</button>
+          </div>
+          <pre>on:
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="checklist-head">
+          <h3 class="card-title" style="margin-bottom:0;">10분 1회 발행 검증 체크리스트 (자동 저장)</h3>
+          <span class="progress-badge" id="checkProgressText">0 / 6 완료</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checkProgressFill"></div>
+        </div>
+        <ul class="check-list" id="quickstartChecklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="qs-1" />
+              <span>GitHub Secrets에 토큰·계정 ID 2개 등록 확인</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="qs-2" />
+              <span>토큰 만료일 7일 전 달력 알림 등록 완료</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="qs-3" />
+              <span>drafts/ 폴더에 첫 테스트 파일 1개 커밋 완료</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="qs-4" />
+              <span>Actions → Run workflow 수동 실행 초록 체크(✓) 확인</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="qs-5" />
+              <span>스레드 프로필 업로드 및 done/ 폴더 자동 이동 확인</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="qs-6" />
+              <span>다음날 예약 시간(UTC = KST - 9시간) 자동 발행 확인</span>
+            </label>
+          </li>
+        </ul>
+        <button type="button" class="reset-link" id="resetChecklistBtn">체크 초기화</button>
+      </div>
+    </section>
+
+    <!-- 01 훅·댓글팩 -->
+    <section class="chapter-section" id="sec-hooks">
+      <span class="section-eyebrow">CHAPTER 01</span>
+      <h2 class="section-title">실전 훅 &amp; 첫 댓글 팩</h2>
+      <p class="section-desc">7만·8만·9만·10만 라인업 검증 구조입니다. 대괄호 <span class="mono">[ ]</span>만 내 주제로 바꿔 바로 올리세요.</p>
+
+      <div class="principles-box">
+        <h3>실전 3원칙</h3>
+        <ol>
+          <li><strong>허위 수치 금지</strong> — 내가 실제로 겪은 숫자만 씁니다.</li>
+          <li><strong>첫 댓글 링크 분리</strong> — 본문엔 링크를 넣지 않고 첫 댓글로 뺍니다.</li>
+          <li><strong>15자 훅 우선</strong> — 첫 줄은 15자 내외로 먼저 끝냅니다.</li>
+        </ol>
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="훅 유형 필터">
+        <button type="button" class="pill-btn" data-hook-filter="all" aria-pressed="true">전체 (12)</button>
+        <button type="button" class="pill-btn" data-hook-filter="twist" aria-pressed="false">반전·인증형 (3)</button>
+        <button type="button" class="pill-btn" data-hook-filter="compare" aria-pressed="false">툴 비교형 (3)</button>
+        <button type="button" class="pill-btn" data-hook-filter="save" aria-pressed="false">시간·비용 절약형 (3)</button>
+        <button type="button" class="pill-btn" data-hook-filter="cta" aria-pressed="false">고정 댓글 CTA (3)</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- 반전·인증형 -->
+        <div class="copy-box hook-card" data-hook-cat="twist">
+          <div class="copy-box-head"><span class="copy-box-label">반전·인증 A-1</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>[직업/스펙 없는 사람]도 이거 뚫리네 ㄷㄷ...
+비결은 [도구/방법] 하나만 바꾼 겁니다.
+저장해두고 오늘 저녁에 그대로 해보세요.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="twist">
+          <div class="copy-box-head"><span class="copy-box-label">반전·인증 A-2</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>[남들이 안 된다던 일], 저는 [기간] 만에 해냈습니다.
+딱 [1가지]만 바꿨어요. 아래에 적어둘게요.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="twist">
+          <div class="copy-box-head"><span class="copy-box-label">반전·인증 A-3</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>다들 [흔한 방법]만 쓰길래 반대로 해봤습니다.
+결과가 [수치]로 나왔습니다. 방법은 이렇습니다.</pre>
+        </div>
+
+        <!-- 툴 비교형 -->
+        <div class="copy-box hook-card" data-hook-cat="compare">
+          <div class="copy-box-head"><span class="copy-box-label">툴 비교 B-1</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>유료 AI 툴 3개 다 써보고 [툴 이름] 하나만 남겼습니다.
+이유는 [줄어든 시간]. 나머지 2개는 끈 이유도 적어둘게요.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="compare">
+          <div class="copy-box-head"><span class="copy-box-label">툴 비교 B-2</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>[작업]할 때 [툴 A] 대신 [툴 B]로 갈아탔습니다.
+같은 일이 [30분 → 5분]으로 줄었어요.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="compare">
+          <div class="copy-box-head"><span class="copy-box-label">툴 비교 B-3</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>[툴 A] vs [툴 B], 딱 1가지만 비교합니다.
+기준은 "내 시간이 얼마나 줄었나" 하나뿐입니다.</pre>
+        </div>
+
+        <!-- 시간·비용 절약형 -->
+        <div class="copy-box hook-card" data-hook-cat="save">
+          <div class="copy-box-head"><span class="copy-box-label">시간·비용 절약 C-1</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>1시간 걸리던 [작업]을 3분으로 줄였습니다.
+바꾼 건 [도구/설정] 딱 1개였어요.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="save">
+          <div class="copy-box-head"><span class="copy-box-label">시간·비용 절약 C-2</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>월 [금액] 나가던 [구독/비용], 이 방법으로 [금액]으로 줄였습니다.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="save">
+          <div class="copy-box-head"><span class="copy-box-label">시간·비용 절약 C-3</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>퇴근 후 2시간씩 하던 [작업], 10분 루틴으로 바꾼 방법입니다.</pre>
+        </div>
+
+        <!-- 고정 댓글 CTA -->
+        <div class="copy-box hook-card" data-hook-cat="cta">
+          <div class="copy-box-head"><span class="copy-box-label">고정 댓글 CTA · 소프트형</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>이 글의 전체 템플릿과 자동 발행 세팅은 프로필 링크에 정리해뒀어요.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="cta">
+          <div class="copy-box-head"><span class="copy-box-label">고정 댓글 CTA · 저장 유도형</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>나중에 찾기 어려우니 저장부터 눌러두세요. 정리본은 프로필 링크에 있어요.</pre>
+        </div>
+        <div class="copy-box hook-card" data-hook-cat="cta">
+          <div class="copy-box-head"><span class="copy-box-label">고정 댓글 CTA · 질문형</span><button type="button" class="copy-btn">복사</button></div>
+          <pre>여러분은 어떤 방식 쓰세요? 제가 쓰는 세팅은 프로필 링크에 있습니다.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 무인 큐 -->
+    <section class="chapter-section" id="sec-queue">
+      <span class="section-eyebrow">CHAPTER 02</span>
+      <h2 class="section-title">무인 큐 운영 매뉴얼</h2>
+      <p class="section-desc">매일 글 쓰지 않고 일주일에 딱 2번(일·수)만 몰아넣는 무인 운영 규칙입니다.</p>
+
+      <div class="card">
+        <h3 class="card-title">폴더 우선 발행 &amp; 이동 규칙</h3>
+        <table class="simple-table">
+          <thead>
+            <tr><th>상태</th><th>자동 동작</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="mono">drafts/</span>에 파일 있음</td><td>파일명 날짜가 가장 빠른 글 1개를 우선 발행</td></tr>
+            <tr><td>발행 성공 직후</td><td>해당 파일이 <span class="mono">done/</span> 폴더로 자동 이동</td></tr>
+            <tr><td><span class="mono">drafts/</span>가 비어 있음</td><td>발행할 대기 글 없음 → 해당 회차 건너뜀</td></tr>
+          </tbody>
+        </table>
+
+        <div class="copy-box" style="margin-top:14px;">
+          <div class="copy-box-head">
+            <span class="copy-box-label">권장 파일명 규칙 &amp; 주 2회 점검 루틴</span>
+            <button type="button" class="copy-btn">복사</button>
+          </div>
+          <pre># 파일명 규칙 (날짜-순번)
+drafts/2026-12-21-01.txt
+drafts/2026-12-22-01.txt
+
+# 주 2회 몰아넣기 (일요일 15분: 월~목 4개 / 수요일 15분: 금~일 3개)
+1. drafts/ 남은 파일 3개 미만이면 보충
+2. done/ 에 어제 발행 파일 이동 여부 확인
+3. 토큰 만료일 7일 이내인지 확인</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 멀티 계정 -->
+    <section class="chapter-section" id="sec-multi">
+      <span class="section-eyebrow">CHAPTER 03</span>
+      <h2 class="section-title">멀티 계정 확장 시트</h2>
+      <p class="section-desc">본계정(@dddalkkak.ai)의 터진 뼈대는 유지하고, 소재·말투·수치 3가지만 바꿔 다른 계정 결로 확장합니다.</p>
+
+      <div class="card">
+        <table class="simple-table">
+          <thead>
+            <tr><th>단계</th><th>바꾸는 것 (살)</th><th>유지하는 것 (뼈대)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. 소재 교체</strong></td><td>주제어 (AI 툴 → 셀러·재테크·일상)</td><td>첫 줄 15자 내외 1문장 구조</td></tr>
+            <tr><td><strong>2. 말투 교체</strong></td><td>반말/존댓말, 감정 표현 수위</td><td>둘째 줄 이유 + 마지막 행동 1개</td></tr>
+            <tr><td><strong>3. 수치 교체</strong></td><td>그 계정의 실제 경험 숫자·기간</td><td>전후 차이를 숫자로 대비</td></tr>
+          </tbody>
+        </table>
+
+        <div class="copy-box" style="margin-top:14px;">
+          <div class="copy-box-head">
+            <span class="copy-box-label">AI 계정별 변형 프롬프트</span>
+            <button type="button" class="copy-btn">복사</button>
+          </div>
+          <pre>아래 스레드 글의 구조(첫 줄 훅 → 이유 → 행동 1개)는 그대로 두고,
+소재를 [새 주제]로, 말투를 [원하는 말투]로 바꿔서 3개 버전을 써줘.
+숫자는 [내가 실제로 겪은 수치]로만 써줘. 없는 사실은 만들지 마.
+
+[원본 글]
+(여기에 본계정 글 붙여넣기)</pre>
+        </div>
+
+        <div class="notice-box">
+          주의: 같은 문장을 여러 계정에 그대로 복붙하면 노출 저하나 제재 원인이 될 수 있습니다. 계정별 시크릿과 drafts/ 파일을 꼭 분리하세요.
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 30초 자가진단 -->
+    <section class="chapter-section" id="sec-diag">
+      <span class="section-eyebrow">CHAPTER 04</span>
+      <h2 class="section-title">30초 자가진단표</h2>
+      <p class="section-desc">문제가 생기면 증상 버튼을 눌러 1줄 처방만 바로 실행하세요.</p>
+
+      <div class="filter-pills" role="group" aria-label="증상 필터">
+        <button type="button" class="pill-btn" data-diag-filter="all" aria-pressed="true">전체 증상</button>
+        <button type="button" class="pill-btn" data-diag-filter="fail" aria-pressed="false">발행 실패</button>
+        <button type="button" class="pill-btn" data-diag-filter="views" aria-pressed="false">조회수 정체</button>
+        <button type="button" class="pill-btn" data-diag-filter="click" aria-pressed="false">링크 클릭 저조</button>
+      </div>
+
+      <div class="diag-list">
+        <article class="diag-card" data-diag-cat="fail">
+          <div class="diag-top"><span class="diag-tag">발행 실패</span><span class="diag-cause">원인: 토큰 만료 · 시크릿 오타</span></div>
+          <h3 class="diag-symptom">Actions 실행이 빨간 ✗로 멈춤</h3>
+          <p class="diag-fix">처방: Settings → Secrets에서 THREADS_ACCESS_TOKEN을 새로 발급해 같은 이름으로 덮어쓰세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="fail">
+          <div class="diag-top"><span class="diag-tag">발행 실패</span><span class="diag-cause">원인: 토큰 권한/스코프 부족</span></div>
+          <h3 class="diag-symptom">토큰은 맞는데 Actions 로그에 권한(permission/scope) 오류가 뜸</h3>
+          <p class="diag-fix">처방: 스레드 앱 설정에서 글 게시 권한을 켜고 토큰을 다시 발급해 THREADS_ACCESS_TOKEN에 덮어쓰세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="fail">
+          <div class="diag-top"><span class="diag-tag">발행 실패</span><span class="diag-cause">원인: drafts/ 폴더 비어 있음</span></div>
+          <h3 class="diag-symptom">초록 체크(✓)인데 스레드에 글이 안 올라옴</h3>
+          <p class="diag-fix">처방: drafts/ 폴더에 새 텍스트 파일 1개를 올린 뒤 Run workflow를 수동 실행하세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="fail">
+          <div class="diag-top"><span class="diag-tag">발행 실패</span><span class="diag-cause">원인: UTC 시간 계산 실수</span></div>
+          <h3 class="diag-symptom">원하는 한국시간에 예약 발행이 안 됨</h3>
+          <p class="diag-fix">처방: .yml 파일의 cron 시간을 "한국시간 - 9시간"으로 다시 계산해 저장하세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="fail">
+          <div class="diag-top"><span class="diag-tag">발행 실패</span><span class="diag-cause">원인: done/ 이동 누락</span></div>
+          <h3 class="diag-symptom">어제 올린 글이 똑같이 또 올라옴</h3>
+          <p class="diag-fix">처방: done/ 폴더에 같은 파일이 이미 있다면 drafts/에 남은 원본 파일을 삭제하세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="views">
+          <div class="diag-top"><span class="diag-tag">조회수 정체</span><span class="diag-cause">원인: 첫 줄 훅이 평범함</span></div>
+          <h3 class="diag-symptom">글은 꾸준히 올리는데 조회수가 멈춰 있음</h3>
+          <p class="diag-fix">처방: 01 훅·댓글팩의 반전·인증형 또는 숫자 절약형으로 첫 줄 15자만 교체해 다시 올리세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="views">
+          <div class="diag-top"><span class="diag-tag">조회수 정체</span><span class="diag-cause">원인: 마지막 행동 유도 없음</span></div>
+          <h3 class="diag-symptom">조회수는 조금 나오는데 저장·댓글이 안 붙음</h3>
+          <p class="diag-fix">처방: 마지막 줄에 "저장해두고 오늘 저녁에 그대로 해보세요" 한 줄을 고정으로 붙이세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="click">
+          <div class="diag-top"><span class="diag-tag">링크 클릭 저조</span><span class="diag-cause">원인: 첫 댓글 CTA 약함</span></div>
+          <h3 class="diag-symptom">반응은 있는데 프로필 링크로 안 넘어옴</h3>
+          <p class="diag-fix">처방: 글 발행 직후 첫 댓글을 질문형 CTA로 달고 프로필 링크 연결 상태를 직접 눌러 확인하세요.</p>
+        </article>
+
+        <article class="diag-card" data-diag-cat="click">
+          <div class="diag-top"><span class="diag-tag">링크 클릭 저조</span><span class="diag-cause">원인: 본문 주제와 링크 설명 불일치</span></div>
+          <h3 class="diag-symptom">링크 클릭은 되는데 다음 행동으로 안 이어짐</h3>
+          <p class="diag-fix">처방: 터진 글 주제와 똑같은 키워드를 링크 페이지 첫 줄 제목에 맞춰 적어주세요.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <strong>문의 &amp; 키트 업데이트 안내</strong>
+          <span>추가 템플릿 업데이트와 1:1 문의는 공식 리틀리 페이지에서 확인하세요.</span>
+        </div>
+        <a class="btn-primary" href="https://litt.ly/dudghks38811_" target="_blank" rel="noopener">
+          리틀리 문의·업데이트 보기
+        </a>
+      </div>
+      <p>@dddalkkak.ai · 스레드 24시간 무인 자동화 키트 구매자 가이드</p>
+      <p style="margin-top:4px;">과거 성과 기준이며 미래 수익을 보장하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        iconSun.style.display = isDark ? "block" : "none";
+        iconMoon.style.display = isDark ? "none" : "block";
+        themeToggle.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
+        try { localStorage.setItem("dddalkkak-kit-theme", theme); } catch (e) {}
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("dddalkkak-kit-theme"); } catch (e) {}
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+      themeToggle.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // Chapter quick nav active state
+      const navTabs = document.querySelectorAll(".nav-tab");
+      navTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          navTabs.forEach((t) => t.classList.remove("is-active"));
+          tab.classList.add("is-active");
+        });
+      });
+
+      const sections = document.querySelectorAll(".chapter-section");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              navTabs.forEach((t) => t.classList.toggle("is-active", t.getAttribute("href") === id));
+            }
+          });
+        }, { rootMargin: "-25% 0px -65% 0px" });
+        sections.forEach((s) => observer.observe(s));
+      }
+
+      // Copy buttons (2s "복사됨" feedback)
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll(".copy-box").forEach((box) => {
+        const btn = box.querySelector(".copy-btn");
+        const pre = box.querySelector("pre");
+        if (!btn || !pre) return;
+        let timer = null;
+
+        btn.addEventListener("click", () => {
+          const text = pre.textContent.trim();
+          const showFeedback = () => {
+            btn.textContent = "복사됨";
+            btn.classList.add("is-copied");
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              btn.textContent = "복사";
+              btn.classList.remove("is-copied");
+            }, 2000);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showFeedback).catch(() => {
+              fallbackCopy(text);
+              showFeedback();
+            });
+          } else {
+            fallbackCopy(text);
+            showFeedback();
+          }
+        });
+      });
+
+      // 00 Quickstart checklist (localStorage)
+      const STORAGE_KEY = "dddalkkak-kit-qs-checks";
+      const checkboxes = document.querySelectorAll("#quickstartChecklist input[type='checkbox']");
+      const progressText = document.getElementById("checkProgressText");
+      const progressFill = document.getElementById("checkProgressFill");
+      const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+
+      function loadChecks() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveChecks(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function updateChecklistUI() {
+        let done = 0;
+        const state = {};
+        checkboxes.forEach((cb) => {
+          const id = cb.getAttribute("data-check-id");
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("is-done", cb.checked);
+          if (cb.checked) done++;
+        });
+        const total = checkboxes.length;
+        progressText.textContent = done + " / " + total + " 완료";
+        progressFill.style.width = Math.round((done / total) * 100) + "%";
+        saveChecks(state);
+      }
+
+      const initialChecks = loadChecks();
+      checkboxes.forEach((cb) => {
+        const id = cb.getAttribute("data-check-id");
+        if (initialChecks[id]) cb.checked = true;
+        cb.addEventListener("change", updateChecklistUI);
+      });
+      updateChecklistUI();
+
+      resetChecklistBtn.addEventListener("click", () => {
+        checkboxes.forEach((cb) => { cb.checked = false; });
+        updateChecklistUI();
+      });
+
+      // 01 Hook pack filter
+      const hookFilterBtns = document.querySelectorAll("[data-hook-filter]");
+      const hookCards = document.querySelectorAll(".hook-card");
+      hookFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-hook-filter");
+          hookFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          hookCards.forEach((card) => {
+            card.hidden = !(cat === "all" || card.getAttribute("data-hook-cat") === cat);
+          });
+        });
+      });
+
+      // 04 Diagnosis symptom filter
+      const diagFilterBtns = document.querySelectorAll("[data-diag-filter]");
+      const diagCards = document.querySelectorAll(".diag-card");
+      diagFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-diag-filter");
+          diagFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          diagCards.forEach((card) => {
+            card.hidden = !(cat === "all" || card.getAttribute("data-diag-cat") === cat);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

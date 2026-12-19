@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@dddalkkak.ai · 10만 뷰 훅 아카이브</title>
+  <meta name="description" content="10만 뷰 터진 훅, 10초 만에 뽑아보세요. @dddalkkak.ai 무료 아카이브 프리뷰." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-subtle: #f1f0eb;
+      --surface-blur: rgba(255, 255, 255, 0.88);
+      --text: #161614;
+      --text-secondary: #585852;
+      --text-muted: #84847c;
+      --border: #e4e2da;
+      --border-strong: #cfccc2;
+      --cta-bg: #161614;
+      --cta-text: #ffffff;
+      --cta-hover: #2d2d29;
+      --badge-bg: #efede6;
+      --badge-text: #3a3a35;
+      --free-bg: #eef4ec;
+      --free-text: #235327;
+      --accent-dot: #1f6feb;
+      --shadow-sm: 0 1px 2px rgba(22, 22, 20, 0.04);
+      --shadow-md: 0 6px 20px rgba(22, 22, 20, 0.06);
+      --shadow-modal: 0 20px 44px rgba(0, 0, 0, 0.16);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111110;
+      --surface: #1a1a18;
+      --surface-subtle: #232320;
+      --surface-blur: rgba(26, 26, 24, 0.9);
+      --text: #f3f2ed;
+      --text-secondary: #a8a89f;
+      --text-muted: #7a7a72;
+      --border: #2a2a27;
+      --border-strong: #3e3e39;
+      --cta-bg: #f3f2ed;
+      --cta-text: #111110;
+      --cta-hover: #deddd6;
+      --badge-bg: #262623;
+      --badge-text: #d6d5ce;
+      --free-bg: #1d2a1f;
+      --free-text: #8fd196;
+      --accent-dot: #58a6ff;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-modal: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      height: 54px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-dot);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cta-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Compact Hero */
+    .hero {
+      padding: 20px 0 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.38rem, 4.2vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .kpi-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .kpi-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .kpi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .kpi-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--text);
+      opacity: 0.4;
+    }
+
+    /* Hook Combiner (Above the fold) */
+    .combiner-section {
+      padding: 6px 0 24px;
+    }
+
+    .combiner-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .combiner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .combiner-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .free-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--free-bg);
+      color: var(--free-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .combiner-controls {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .combiner-controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .control-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-choice {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .pill-choice:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill-choice[aria-pressed="true"] {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: var(--cta-bg);
+    }
+
+    .combiner-output {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .output-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .output-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: var(--cta-bg);
+    }
+
+    .copy-btn.is-copied {
+      background-color: var(--free-bg);
+      color: var(--free-text);
+      border-color: transparent;
+    }
+
+    .output-hook {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .output-tips {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .locked-actions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .locked-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: left;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .locked-action-btn:hover {
+      border-color: var(--text);
+      color: var(--text);
+      background-color: var(--surface-subtle);
+    }
+
+    .locked-action-arrow {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Archive Cards */
+    .archive-section {
+      padding: 4px 0 36px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+    }
+
+    .filter-count {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card-badge {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .card-views {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .card-summary {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .free-block {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-subtle);
+      margin-bottom: 10px;
+    }
+
+    .free-block-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--free-text);
+      background-color: var(--free-bg);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .free-block-text {
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .free-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .free-list strong {
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .lock-box {
+      position: relative;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background-color: var(--surface-subtle);
+      padding: 11px 12px;
+      overflow: hidden;
+    }
+
+    .lock-dummy {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      filter: blur(4px);
+      -webkit-filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-blur);
+      padding: 8px;
+    }
+
+    .lock-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Bottom CTA */
+    .conversion-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .conversion-box p {
+      font-size: 0.92rem;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .conversion-box .btn-primary {
+      padding: 11px 18px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 34px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .footer-sublink {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-sublink:hover {
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(16, 16, 14, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.16s ease, visibility 0.16s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-badge {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .modal-close:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .modal-checklist {
+      list-style: none;
+      background-color: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .modal-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .modal-cta {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 460px) {
+      .brand span:last-child {
+        font-size: 0.82rem;
+      }
+      .site-header .btn-primary {
+        padding: 7px 10px;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>@dddalkkak.ai</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="다크 모드 전환" title="라이트/다크 모드 전환">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn-primary" href="https://litt.ly/dudghks38811_" target="_blank" rel="noopener">
+          전체 템플릿 + 자동화 열기 (19,900원)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="heroTitle">
+      <h1 class="hero-title" id="heroTitle">10만 뷰 터진 훅, 10초 만에 뽑아보세요</h1>
+      <p class="hero-subtitle">무료로 뼈대만 써보시고, 복붙 템플릿과 자동 발행 세팅은 키트에서 여세요.</p>
+      <div class="kpi-row" aria-label="핵심 지표">
+        <span class="kpi-chip"><span class="kpi-dot" aria-hidden="true"></span>30일 조회수 100,749</span>
+        <span class="kpi-chip"><span class="kpi-dot" aria-hidden="true"></span>7만·8만·9만·10만 라인업</span>
+        <span class="kpi-chip"><span class="kpi-dot" aria-hidden="true"></span>멀티 계정 검증</span>
+      </div>
+    </section>
+
+    <section class="combiner-section" aria-label="무료 훅 조합기">
+      <div class="combiner-card">
+        <div class="combiner-head">
+          <h2 class="combiner-title">무료 훅 조합기 (10초 맛보기)</h2>
+          <span class="free-badge">무료 즉시 생성</span>
+        </div>
+
+        <div class="combiner-controls">
+          <div>
+            <span class="control-label">상황 선택</span>
+            <div class="pill-group" role="group" aria-label="상황 선택">
+              <button type="button" class="pill-choice" data-situation="discount" aria-pressed="true">AI 할인/혜택</button>
+              <button type="button" class="pill-choice" data-situation="compare" aria-pressed="false">툴 비교</button>
+              <button type="button" class="pill-choice" data-situation="timesave" aria-pressed="false">시간 절약</button>
+            </div>
+          </div>
+          <div>
+            <span class="control-label">타겟</span>
+            <div class="pill-group" role="group" aria-label="타겟 선택">
+              <button type="button" class="pill-choice" data-target="creator" aria-pressed="true">초보·크리에이터</button>
+              <button type="button" class="pill-choice" data-target="seller" aria-pressed="false">자영업·셀러</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="combiner-output" aria-live="polite">
+          <div class="output-top">
+            <span class="output-label">생성된 무료 훅 초안</span>
+            <button type="button" class="copy-btn" id="copyHookBtn">복사하기</button>
+          </div>
+          <p class="output-hook" id="combinerHookText"></p>
+          <ul class="output-tips" id="combinerTipsList"></ul>
+        </div>
+
+        <div class="locked-actions-list">
+          <button type="button" class="locked-action-btn" data-lock-title="첫 댓글 CTA 자동 붙이기">
+            <span>🔒 첫 댓글 CTA 자동 붙이기</span>
+            <span class="locked-action-arrow">키트 열기 →</span>
+          </button>
+          <button type="button" class="locked-action-btn" data-lock-title="매일 자동 예약 발행(.yml)">
+            <span>🔒 매일 자동 예약 발행(.yml)</span>
+            <span class="locked-action-arrow">키트 열기 →</span>
+          </button>
+          <button type="button" class="locked-action-btn" data-lock-title="계정별 변형 10개 한 번에 뽑기">
+            <span>🔒 계정별 변형 10개 한 번에 뽑기</span>
+            <span class="locked-action-arrow">키트 열기 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" aria-label="아카이브 목록">
+      <div class="filter-bar">
+        <div class="tabs" role="tablist" aria-label="카테고리 필터">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-filter="all">전체</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="hook">훅 모음</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="tool">AI 툴·활용법</button>
+        </div>
+        <span class="filter-count" id="filterCount">총 4개</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 카드 1 -->
+        <article class="card" data-category="hook" data-item-title="자퇴생도 이거 뚫리네 ㄷㄷ..." tabindex="0" role="button">
+          <div>
+            <div class="card-meta">
+              <span class="card-badge">반전·인증 훅</span>
+              <span class="card-views">7만~10만 구간 검증</span>
+            </div>
+            <h2 class="card-title">"자퇴생도 이거 뚫리네 ㄷㄷ..."</h2>
+            <p class="card-summary">스펙 격차 반전으로 스크롤을 세우는 핵심 훅입니다.</p>
+            <div class="free-block">
+              <span class="free-block-label">무료 공개</span>
+              <p class="free-block-text">1단계: 첫 줄은 "누가 + 뭘 뚫었는지" 15자 이내로 끝내세요.</p>
+            </div>
+          </div>
+          <div class="lock-box">
+            <div class="lock-dummy" aria-hidden="true">전체 본문 복붙 템플릿 + 고정 댓글 멘트 수록</div>
+            <div class="lock-overlay">
+              <span class="lock-label">🔒 19,900원 키트에서 열기</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 2 -->
+        <article class="card" data-category="tool" data-item-title="크리에이터가 갈아탄 AI 툴 TOP 3" tabindex="0" role="button">
+          <div>
+            <div class="card-meta">
+              <span class="card-badge">AI 툴 비교</span>
+              <span class="card-views">7만~10만 구간 검증</span>
+            </div>
+            <h2 class="card-title">"크리에이터가 갈아탄 AI 툴 TOP 3"</h2>
+            <p class="card-summary">기능 나열 대신 "왜 갈아탔는지"만 짧게 끊는 구조예요.</p>
+            <div class="free-block">
+              <span class="free-block-label">무료 공개</span>
+              <ul class="free-list">
+                <li><strong>✓</strong> 한 줄에 툴 1개·역할 1개만 적기</li>
+                <li><strong>✓</strong> 기능 대신 "줄어든 시간" 숫자로 쓰기</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lock-box">
+            <div class="lock-dummy" aria-hidden="true">10만 라인업 비교표 + 저장 유도 문구 수록</div>
+            <div class="lock-overlay">
+              <span class="lock-label">🔒 19,900원 키트에서 열기</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 3 -->
+        <article class="card" data-category="tool" data-item-title="크리에이터 필수 뮤즈 활용법 20가지" tabindex="0" role="button">
+          <div>
+            <div class="card-meta">
+              <span class="card-badge">뮤즈 활용법</span>
+              <span class="card-views">7만~10만 구간 검증</span>
+            </div>
+            <h2 class="card-title">"크리에이터 필수 뮤즈 활용법 20가지"</h2>
+            <p class="card-summary">조회수 나오는 글 리듬을 그대로 뽑아내는 실전 체크표입니다.</p>
+            <div class="free-block">
+              <span class="free-block-label">무료 공개 (01~03)</span>
+              <ul class="free-list">
+                <li><strong>01</strong> 터진 글 첫 줄 길이 그대로 따라 쓰기</li>
+                <li><strong>02</strong> 어려운 말을 쉬운 단어로 바꾸기</li>
+                <li><strong>03</strong> 끝에 짧은 질문 1개로 댓글 유도하기</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lock-box">
+            <div class="lock-dummy" aria-hidden="true">04~20번 실전 팁 + 자동화 연결 가이드 수록</div>
+            <div class="lock-overlay">
+              <span class="lock-label">🔒 19,900원 키트에서 열기</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 4 -->
+        <article class="card" data-category="hook" data-item-title="돈/시간 절약 인증형 훅 라인업" tabindex="0" role="button">
+          <div>
+            <div class="card-meta">
+              <span class="card-badge">절약 인증 훅</span>
+              <span class="card-views">7만~10만 구간 검증</span>
+            </div>
+            <h2 class="card-title">"돈/시간 절약 인증형 훅 라인업"</h2>
+            <p class="card-summary">멀티 계정 어디에 넣어도 반응이 안정적인 숫자 인증 패턴입니다.</p>
+            <div class="free-block">
+              <span class="free-block-label">무료 공개</span>
+              <p class="free-block-text">공식: [기존 시간/비용] → [줄어든 결과] + [딱 1가지 계기]</p>
+            </div>
+          </div>
+          <div class="lock-box">
+            <div class="lock-dummy" aria-hidden="true">실전 복붙 30선 + 멀티 계정 운영 큐 가이드</div>
+            <div class="lock-overlay">
+              <span class="lock-label">🔒 19,900원 키트에서 열기</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="conversion-box">
+        <p>뼈대 말고 복붙 템플릿과 자동 발행까지 바로 쓰세요.</p>
+        <a class="btn-primary" href="https://litt.ly/dudghks38811_" target="_blank" rel="noopener">
+          전체 템플릿 + 자동화 열기 (19,900원)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <span class="footer-brand">@dddalkkak.ai · 실전 기록 기반 무료 프리뷰</span>
+        <a class="footer-sublink" href="https://dudghks3881-rgb.github.io/micro-utility-saas/" target="_blank" rel="noopener">
+          무료 셀러 마진 계산기 바로가기
+        </a>
+      </div>
+      <p>과거 성과 기준이며 미래 수익을 보장하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <!-- 잠금 해제 모달 -->
+  <div class="modal-backdrop" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-badge">19,900원 키트 전용</span>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="modalTitle">전체 내용은 키트에서 열려요</h2>
+      <p class="modal-desc">무료 버전은 뼈대만 제공합니다. 복붙 원고와 자동 발행 세팅은 키트에 담겨 있어요.</p>
+      <ul class="modal-checklist">
+        <li>✓ 10만 라인업 복붙 템플릿 전체</li>
+        <li>✓ 첫 댓글 멘트·뮤즈 20선 공개</li>
+        <li>✓ 24시간 자동 발행 세팅 가이드</li>
+      </ul>
+      <a class="btn-primary modal-cta" href="https://litt.ly/dudghks38811_" target="_blank" rel="noopener">
+        전체 템플릿 + 자동화 열기 (19,900원)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Theme toggle
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        iconSun.style.display = isDark ? "block" : "none";
+        iconMoon.style.display = isDark ? "none" : "block";
+        themeToggle.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
+        try { localStorage.setItem("dddalkkak-theme", theme); } catch (e) {}
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("dddalkkak-theme"); } catch (e) {}
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+      themeToggle.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // Hook combiner + Copy
+      const hookBank = {
+        discount: {
+          creator: {
+            hook: "\"이거 무료 조건 아직 안 닫혔네 ㄷㄷ... 크리에이터면 오늘 안에 꼭 챙기세요.\"",
+            tips: [
+              "1) '아직 안 막혔다'는 시의성을 첫 줄에 던지세요.",
+              "2) 가입 순서는 3줄로 줄이고, 링크는 첫 댓글로 빼세요."
+            ]
+          },
+          seller: {
+            hook: "\"월 고정비 10만 원 아끼는 AI 혜택, 자영업·셀러도 그대로 뚫리네요.\"",
+            tips: [
+              "1) '무료'보다 '월 얼마 절약' 금액으로 쓰면 저장이 늘어요.",
+              "2) 대상과 마감 조건만 한 줄씩 끊어 적어주세요."
+            ]
+          }
+        },
+        compare: {
+          creator: {
+            hook: "\"요즘 잘 나가는 크리에이터들이 유료 툴 3개 중 결국 이것만 남긴 이유\"",
+            tips: [
+              "1) 기능 설명 대신 '다른 툴을 끈 이유' 1줄을 먼저 쓰세요.",
+              "2) 마지막에 내 추천 용도 1줄을 남기면 북마크가 붙어요."
+            ]
+          },
+          seller: {
+            hook: "\"상세페이지·CS에 AI 툴 3개 다 써보고, 결국 돈값 하는 1개만 남겼습니다.\"",
+            tips: [
+              "1) 셀러 타겟은 '줄어든 작업 시간'에 바로 반응합니다.",
+              "2) 1·2·3순위만 짧게 비교하면 댓글 질문이 따라와요."
+            ]
+          }
+        },
+        timesave: {
+          creator: {
+            hook: "\"스레드 글 1개 쓰는 데 1시간 걸리던 거, 이 세팅 하나로 3분 컷 냈습니다.\"",
+            tips: [
+              "1) '1시간 → 3분'처럼 전후 차이를 숫자로 바로 보여주세요.",
+              "2) 내가 바꾼 딱 1가지만 공개해야 다음 글이 궁금해집니다."
+            ]
+          },
+          seller: {
+            hook: "\"퇴근 후 2시간씩 묶여있던 상품 홍보 글, 10분 루틴으로 줄인 방법\"",
+            tips: [
+              "1) '퇴근 후', '혼자 운영' 같은 피로 포인트를 첫 줄에 넣으세요.",
+              "2) 바로 따라 할 체크 2가지만 본문에 남기면 반응이 좋아요."
+            ]
+          }
+        }
+      };
+
+      let currentSituation = "discount";
+      let currentTarget = "creator";
+      const situationBtns = document.querySelectorAll("[data-situation]");
+      const targetBtns = document.querySelectorAll("[data-target]");
+      const combinerHookText = document.getElementById("combinerHookText");
+      const combinerTipsList = document.getElementById("combinerTipsList");
+      const copyHookBtn = document.getElementById("copyHookBtn");
+      let copyTimer = null;
+
+      function renderCombiner() {
+        const entry = hookBank[currentSituation][currentTarget];
+        combinerHookText.textContent = entry.hook;
+        combinerTipsList.innerHTML = entry.tips.map((t) => "<li>" + t + "</li>").join("");
+      }
+
+      situationBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentSituation = btn.getAttribute("data-situation");
+          situationBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderCombiner();
+        });
+      });
+
+      targetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentTarget = btn.getAttribute("data-target");
+          targetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderCombiner();
+        });
+      });
+
+      copyHookBtn.addEventListener("click", () => {
+        const text = combinerHookText.textContent.replace(/^"|"$/g, "");
+        const showCopied = () => {
+          copyHookBtn.textContent = "복사됨!";
+          copyHookBtn.classList.add("is-copied");
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => {
+            copyHookBtn.textContent = "복사하기";
+            copyHookBtn.classList.remove("is-copied");
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+            fallbackCopy(text);
+            showCopied();
+          });
+        } else {
+          fallbackCopy(text);
+          showCopied();
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      renderCombiner();
+
+      // Filter tabs
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const cards = document.querySelectorAll(".card");
+      const filterCount = document.getElementById("filterCount");
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+          tabButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          let count = 0;
+          cards.forEach((card) => {
+            const match = filter === "all" || card.getAttribute("data-category") === filter;
+            card.hidden = !match;
+            if (match) count++;
+          });
+          filterCount.textContent = "총 " + count + "개";
+        });
+      });
+
+      // Modal
+      const modal = document.getElementById("unlockModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      let lastFocused = null;
+
+      function openModal(itemTitle) {
+        lastFocused = document.activeElement;
+        modalTitle.textContent = itemTitle ? '"' + itemTitle + '" 열기' : "전체 내용은 키트에서 열려요";
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => openModal(card.getAttribute("data-item-title")));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(card.getAttribute("data-item-title"));
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-lock-title]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.getAttribute("data-lock-title")));
+      });
+
+      closeModalBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
